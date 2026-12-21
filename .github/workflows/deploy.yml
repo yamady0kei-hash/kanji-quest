@@ -22,10 +22,11 @@ jobs:
       - name: Extract and verify game files
         run: |
           mkdir -p _site
-          unzip -q core.zip -d _site
           unzip -q monsters.zip -d _site
+          unzip -oq core.zip -d _site
           test -f _site/index.html
           test -f _site/ai/model.fp16.onnx
+          test -f _site/ai/stroke-paths.js
           test "$(find _site/monsters -name "*.png" | wc -l)" -eq 202
       - uses: actions/upload-pages-artifact@v4
         with:
